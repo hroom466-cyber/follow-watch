@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline';"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111b25"><meta name="description" content="Track your Instagram followers with private, manual data imports.">
+<title>FollowWatch — Instagram tracker</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#overview" aria-label="FollowWatch overview"><span class="logo"><span></span></span><span>Follow<span class="brand-accent">Watch</span><small>INSTAGRAM TRACKER</small></span></a>
+  <nav aria-label="Dashboard navigation">
+    <button class="nav active" data-view="overview"><span class="navicon">◫</span>Overview</button>
+    <button class="nav" data-view="followers"><span class="navicon">◎</span>Followers</button>
+    <button class="nav" data-view="following"><span class="navicon">↗</span>Following</button>
+    <button class="nav" data-view="lost"><span class="navicon">−</span>Unfollowers</button>
+    <button class="nav" data-view="nonfollowers"><span class="navicon">↔</span>Not following back</button>
+    <button class="nav" data-view="gained"><span class="navicon">+</span>New followers</button>
+    <button class="nav" data-view="history"><span class="navicon">◷</span>Import history</button>
+  </nav>
+  <div class="sidebar-footer"><div class="privacy-icon">✓</div><strong>Private by design</strong><p>Your Instagram password is never needed. Your data stays in this browser.</p><button class="nav smallnav" data-view="settings">Settings & data</button></div>
+</aside>
+<main>
+  <header class="topbar"><div class="location">Personal dashboard</div><div class="topactions"><span id="statusPill" class="status"><i></i>No imports yet</span><button class="primary" id="topImport">+ Import data</button></div></header>
+  <div class="content" id="app"></div>
+  <footer>FollowWatch is independent and not affiliated with Instagram or Meta. Results reflect imported files, not live account activity.</footer>
+</main></div>
+<dialog id="importDialog">
+  <form method="dialog" class="dialog-head"><div><span class="eyebrow">MANUAL UPDATE</span><h2>Import Instagram data</h2></div><button class="iconbtn" aria-label="Close">×</button></form>
+  <div class="dialog-body">
+  <p>Use a full Instagram export from the same account each time. Files are processed locally, not uploaded.</p>
+  <details class="instructions"><summary>How to download your Instagram data</summary><ol><li>Open Instagram and go to Settings and activity, then Accounts Center.</li><li>Open Your information and permissions and look for Export your information (or Download your information).</li><li>Choose your Instagram account, export to your device, and select Followers and following.</li><li>Choose <strong>All time</strong> and <strong>JSON</strong> (HTML is supported too), then create the export.</li><li>Download the ZIP when it's ready and choose it below, or extract it and select all follower and following files.</li></ol><p>Menu names can vary by device and app version.</p><a href="https://www.instagram.com/accounts/activity/" target="_blank" rel="noopener noreferrer">Open Instagram</a></details>
+  <label class="drop" id="dropzone"><input type="file" id="files" accept=".zip,.json,.html,.htm" multiple><span class="upload-icon">⇧</span><strong>Choose Instagram export files</strong><span>ZIP, followers_1.json + following.json, or HTML</span><span class="select-btn">Browse files</span></label>
+  <div id="parseResult" aria-live="polite"></div>
+  <label class="field-label" for="captureDate">Export date</label><input type="date" id="captureDate" required>
+  <p class="field-note">Use the date the export was generated. Imports are compared in saved order; import older files first.</p>
+  <label class="confirm"><input id="confirm" type="checkbox"> I confirm this is a complete, all-time export from my same Instagram account.</label>
+  </div>
+  <div class="dialog-actions"><button id="cancelImport" class="secondary">Cancel</button><button id="saveImport" class="primary" disabled>Save snapshot</button></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
